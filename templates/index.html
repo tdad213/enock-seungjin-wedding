@@ -662,6 +662,33 @@
     }
     playBgm();
     window.addEventListener('DOMContentLoaded', () => { if (!bgmStarted) playBgm(); });
+    let bgmWasPlayingBeforeHide = false;
+    function pauseBgmOnLeave() {
+      const audio = document.getElementById('weddingBgm');
+      const btn = document.getElementById('bgmToggle');
+      const icon = document.getElementById('bgmIcon');
+      if (!audio) return;
+      if (!audio.paused) {
+        bgmWasPlayingBeforeHide = true;
+        audio.pause();
+        if (btn) btn.classList.remove('playing');
+        if (icon) icon.textContent = '🔇';
+      }
+    }
+    function resumeBgmOnReturn() {
+      const audio = document.getElementById('weddingBgm');
+      if (!audio || !bgmWasPlayingBeforeHide) return;
+      bgmWasPlayingBeforeHide = false;
+      playBgm();
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pauseBgmOnLeave();
+      else resumeBgmOnReturn();
+    });
+    window.addEventListener('pagehide', pauseBgmOnLeave);
+    window.addEventListener('beforeunload', pauseBgmOnLeave);
+    window.addEventListener('blur', pauseBgmOnLeave);
+    window.addEventListener('focus', resumeBgmOnReturn);
     ['pointerdown', 'touchstart', 'click'].forEach((evt) => {
       window.addEventListener(evt, function firstTapPlay(e) {
         if (e.target && e.target.closest && e.target.closest('#bgmToggle')) return;
