@@ -16,8 +16,8 @@
   <meta property="og:title" content="에녹 ♥ 승진 결혼합니다." />
   <meta property="og:description" content="2027년 4월 10일 토요일 오후 12시 30분 · 선학컨벤션 1층 블리스홀" />
   <meta property="og:url" content="{{ request.url_root }}" />
-  <meta property="og:image" content="{{ url_for('static', filename='photos/og_image.jpg', _external=True) }}" />
-  <meta property="og:image:secure_url" content="{{ url_for('static', filename='photos/og_image.jpg', _external=True) }}" />
+  <meta property="og:image" content="{{ url_for('static', filename='photos/og_image.jpg', _external=True) ~ '?v=2' }}" />
+  <meta property="og:image:secure_url" content="{{ url_for('static', filename='photos/og_image.jpg', _external=True) ~ '?v=2' }}" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="에녹 ♥ 승진 결혼합니다." />
   <meta name="twitter:description" content="2027년 4월 10일 토요일 오후 12시 30분 · 선학컨벤션 1층 블리스홀" />
-  <meta name="twitter:image" content="{{ url_for('static', filename='photos/og_image.jpg', _external=True) }}" />
+  <meta name="twitter:image" content="{{ url_for('static', filename='photos/og_image.jpg', _external=True) ~ '?v=2' }}" />
 
   <!-- 웹폰트 (앱 안에서 쓰던 서체 그대로) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -594,68 +594,6 @@
     .lb-nav { display: flex; justify-content: center; gap: 24px; padding: 14px 18px 20px; }
     .lb-nav button { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 8px 20px; border-radius: 999px; font-size: 14px; cursor: pointer; }
 
-    /* Minimal Wordless Frosted-Light Tap Reveal */
-    .shimmer-veil {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 50% 44%, rgba(255, 253, 244, 0.56) 0%, rgba(246, 242, 228, 0.72) 100%);
-      backdrop-filter: blur(11px) saturate(1.06);
-      -webkit-backdrop-filter: blur(11px) saturate(1.06);
-      cursor: pointer;
-      opacity: 1;
-      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-                  backdrop-filter 0.95s ease,
-                  -webkit-backdrop-filter 0.95s ease,
-                  visibility 0.95s ease;
-    }
-    .shimmer-veil.opened {
-      opacity: 0;
-      backdrop-filter: blur(0px);
-      -webkit-backdrop-filter: blur(0px);
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .veil-pulse {
-      position: relative;
-      width: 68px;
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.65s ease, opacity 0.45s ease;
-    }
-    .shimmer-veil.opened .veil-pulse {
-      transform: scale(1.65);
-      opacity: 0;
-    }
-    .veil-ring {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 0 24px rgba(255, 248, 214, 0.65);
-      animation: veilBreath 2.4s ease-in-out infinite;
-    }
-    .veil-ring.r2 {
-      inset: -12px;
-      border-color: rgba(255, 255, 255, 0.48);
-      animation-delay: 0.6s;
-    }
-    .veil-star {
-      width: 22px;
-      height: 22px;
-      filter: drop-shadow(0 0 8px rgba(255, 248, 214, 0.9));
-      animation: partyWiggle 3.2s ease-in-out infinite;
-    }
-    @keyframes veilBreath {
-      0%, 100% { transform: scale(0.94); opacity: 0.55; }
-      50% { transform: scale(1.08); opacity: 1; }
-    }
-
     .bgm-toggle {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top));
@@ -684,17 +622,6 @@
 <body>
 
 
-  <!-- Wordless Shimmering Frosted-Light Reveal -->
-  <div class="shimmer-veil" id="shimmerVeil" onclick="revealInvitation()" role="button" aria-label="열기">
-    <div class="veil-pulse">
-      <div class="veil-ring"></div>
-      <div class="veil-ring r2"></div>
-      <svg class="veil-star" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2L13.6 9.6L21 12L13.6 14.4L12 22L10.4 14.4L3 12L10.4 9.6L12 2Z" fill="#FFFDF4" fill-opacity="0.92"/>
-      </svg>
-    </div>
-  </div>
-
   <!-- Background Music & Floating Toggle (auto-plays on first tap) -->
   <audio id="weddingBgm" src="{{ url_for('static', filename='audio/bgm.mp3') }}" autoplay loop preload="auto" playsinline></audio>
   <button type="button" class="bgm-toggle" id="bgmToggle" aria-label="배경음악 켜기/끄기" onclick="toggleBgm()">
@@ -702,11 +629,6 @@
   </button>
   <script>
     let bgmStarted = false;
-    function revealInvitation() {
-      const veil = document.getElementById('shimmerVeil');
-      if (veil && !veil.classList.contains('opened')) {
-        veil.classList.add('opened');
-      }
       playBgm();
     }
     function playBgm() {
