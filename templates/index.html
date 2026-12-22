@@ -593,85 +593,6 @@
     .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
     .lb-nav { display: flex; justify-content: center; gap: 24px; padding: 14px 18px 20px; }
     .lb-nav button { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 8px 20px; border-radius: 999px; font-size: 14px; cursor: pointer; }
-
-    /* Opening Curtain Reveal + Floating BGM Button */
-    .open-curtain {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: auto;
-      transition: opacity 0.6s ease 0.45s, visibility 0.6s ease 0.45s;
-    }
-    .open-curtain.opened {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .curtain-panel {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50.5%;
-      background: linear-gradient(180deg, #FFFEF5 0%, #F5FAE9 55%, #EAF5DE 100%);
-      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
-      box-shadow: 0 0 36px rgba(90, 110, 70, 0.14);
-    }
-    .curtain-left { left: 0; border-right: 1px solid rgba(104, 163, 87, 0.22); }
-    .curtain-right { right: 0; border-left: 1px solid rgba(104, 163, 87, 0.22); }
-    .open-curtain.opened .curtain-left { transform: translateX(-102%); }
-    .open-curtain.opened .curtain-right { transform: translateX(102%); }
-    .open-seal-card {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 28px 26px 24px;
-      border-radius: 26px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1.5px solid #DCEAD0;
-      box-shadow: 0 14px 40px rgba(72, 96, 56, 0.14);
-      max-width: 280px;
-      width: 82%;
-      transition: transform 0.45s ease, opacity 0.35s ease;
-    }
-    .open-curtain.opened .open-seal-card {
-      transform: scale(0.92);
-      opacity: 0;
-    }
-    .open-flowers {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .open-flowers img { width: 26px; height: 26px; display: block; animation: partyWiggle 3s ease-in-out infinite; }
-    .open-flowers img:nth-child(2) { width: 22px; height: 22px; animation-delay: 0.5s; }
-    .open-date { font-size: 13px; letter-spacing: 0.1em; color: #6E7664; margin-bottom: 4px; }
-    .open-names { font-size: 22px; color: #262A21; margin-bottom: 6px; }
-    .open-desc { font-size: 13px; color: #6E7664; margin-bottom: 18px; line-height: 1.45; }
-    .open-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px 26px;
-      border: none;
-      border-radius: 999px;
-      background: #68A357;
-      color: #FFFFFF;
-      font-family: inherit;
-      font-size: 15px;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(104, 163, 87, 0.35);
-      animation: openPulse 2.2s ease-in-out infinite;
-    }
-    @keyframes openPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
     .bgm-toggle {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top));
@@ -699,37 +620,13 @@
 </head>
 <body>
 
-  <!-- Opening Curtain Reveal -->
-  <div class="open-curtain" id="openCurtain" onclick="openInvitation()">
-    <div class="curtain-panel curtain-left"></div>
-    <div class="curtain-panel curtain-right"></div>
-    <div class="open-seal-card" onclick="event.stopPropagation(); openInvitation();">
-      <div class="open-flowers">
-        <img src="photos/hero_flower_yellow.svg" alt="" />
-        <img src="photos/hero_flower_green.svg" alt="" />
-      </div>
-      <div class="open-date">2027. 04. 10 · SAT 12:30</div>
-      <div class="open-names">강에녹 ♥ 유승진</div>
-      <div class="open-desc">결혼식에 초대합니다<br />음악과 함께 열어 보세요</div>
-      <button type="button" class="open-btn" onclick="openInvitation()">청첩장 열어 보기</button>
-    </div>
-  </div>
-
-  <!-- Background Music & Floating Toggle -->
+  <!-- Background Music & Floating Toggle (auto-plays on first tap) -->
   <audio id="weddingBgm" src="{{ url_for('static', filename='audio/bgm.mp3') }}" loop preload="auto"></audio>
   <button type="button" class="bgm-toggle" id="bgmToggle" aria-label="배경음악 켜기/끄기" onclick="toggleBgm()">
     <span class="bgm-note" id="bgmIcon">♪</span>
   </button>
   <script>
-    let bgmPlaying = false;
-    function openInvitation() {
-      const curtain = document.getElementById('openCurtain');
-      if (curtain && !curtain.classList.contains('opened')) {
-        curtain.classList.add('opened');
-        document.body.style.overflow = '';
-      }
-      playBgm();
-    }
+    let bgmStarted = false;
     function playBgm() {
       const audio = document.getElementById('weddingBgm');
       const btn = document.getElementById('bgmToggle');
@@ -739,17 +636,13 @@
       const p = audio.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
-          bgmPlaying = true;
+          bgmStarted = true;
           btn.classList.add('playing');
           icon.textContent = '♪';
         }).catch(() => {
-          bgmPlaying = false;
           btn.classList.remove('playing');
-          icon.textContent = '🔇';
+          icon.textContent = '♪';
         });
-      } else {
-        bgmPlaying = true;
-        btn.classList.add('playing');
       }
     }
     function toggleBgm() {
@@ -757,18 +650,15 @@
       const btn = document.getElementById('bgmToggle');
       const icon = document.getElementById('bgmIcon');
       if (!audio) return;
-      if (audio.paused) {
-        playBgm();
-      } else {
-        audio.pause();
-        bgmPlaying = false;
-        btn.classList.remove('playing');
-        icon.textContent = '🔇';
-      }
+      if (audio.paused) { playBgm(); }
+      else { audio.pause(); btn.classList.remove('playing'); icon.textContent = '🔇'; }
     }
+    window.addEventListener('pointerdown', function firstTapPlay(e) {
+      if (e.target && e.target.closest && e.target.closest('#bgmToggle')) return;
+      if (!bgmStarted) playBgm();
+    }, { once: true });
   </script>
-
-  <div class="container">
+<div class="container">
     <!-- Hero -->
     <header class="hero">
       <img src="photos/main_hero.jpg" alt="강에녹 유승진" />
@@ -1350,6 +1240,97 @@ why not make it forever</div>
       const dx = e.changedTouches[0].screenX - sx;
       if (Math.abs(dx) > 45) moveLb(dx < 0 ? 1 : -1);
     }, {passive: true});
+  </script>
+
+  <!-- Subtle Sparkle & Sheer Drifting Petals on Hero -->
+  <script>
+    (function initHeroAtmosphere() {
+      const hero = document.querySelector('.hero');
+      if (!hero) return;
+      const canvas = document.createElement('canvas');
+      canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;';
+      hero.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function resize() {
+        const r = hero.getBoundingClientRect();
+        w = r.width || 400;
+        h = r.height || 711;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Muted translucent ivory / butter-cream / soft sage-gold petals (no bright pink/white)
+      const colors = [
+        'rgba(248, 240, 210, ', // pale champagne
+        'rgba(240, 236, 222, ', // warm sheer ivory
+        'rgba(222, 230, 206, ', // muted pale sage mist
+        'rgba(246, 232, 198, ', // soft butter cream
+      ];
+      const petals = Array.from({ length: 16 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        rx: 3.2 + Math.random() * 3.4,
+        ry: 1.8 + Math.random() * 2.0,
+        vy: 0.28 + Math.random() * 0.34,
+        drift: 0.2 + Math.random() * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.018,
+        alpha: 0.22 + Math.random() * 0.26,
+        color: colors[Math.floor(Math.random() * colors.length)],
+      }));
+
+      // Tiny soft sunlit sparkles
+      const sparkles = Array.from({ length: 12 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * (h * 0.72),
+        r: 1.0 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.022,
+      }));
+
+      let t = 0;
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        t += 1;
+
+        for (const s of sparkles) {
+          const glow = 0.5 + 0.5 * Math.sin(t * s.speed + s.phase);
+          const a = 0.08 + glow * 0.38;
+          const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3.4);
+          grad.addColorStop(0, `rgba(255, 249, 224, ${a})`);
+          grad.addColorStop(1, 'rgba(255, 249, 224, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * 3.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (const p of petals) {
+          p.y += p.vy;
+          p.x += Math.sin(t * 0.012 + p.phase) * p.drift;
+          p.rot += p.vrot;
+          if (p.y > h + 16) { p.y = -12; p.x = Math.random() * w; }
+          if (p.x > w + 16) p.x = -12;
+          if (p.x < -16) p.x = w + 12;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color + p.alpha + ')';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
   </script>
 </body>
 </html>
