@@ -621,7 +621,7 @@
 <body>
 
   <!-- Background Music & Floating Toggle (auto-plays on first tap) -->
-  <audio id="weddingBgm" src="{{ url_for('static', filename='audio/bgm.mp3') }}" loop preload="auto"></audio>
+  <audio id="weddingBgm" src="{{ url_for('static', filename='audio/bgm.mp3') }}" autoplay loop preload="auto" playsinline></audio>
   <button type="button" class="bgm-toggle" id="bgmToggle" aria-label="배경음악 켜기/끄기" onclick="toggleBgm()">
     <span class="bgm-note" id="bgmIcon">♪</span>
   </button>
@@ -653,10 +653,14 @@
       if (audio.paused) { playBgm(); }
       else { audio.pause(); btn.classList.remove('playing'); icon.textContent = '🔇'; }
     }
-    window.addEventListener('pointerdown', function firstTapPlay(e) {
-      if (e.target && e.target.closest && e.target.closest('#bgmToggle')) return;
-      if (!bgmStarted) playBgm();
-    }, { once: true });
+    playBgm();
+    window.addEventListener('DOMContentLoaded', () => { if (!bgmStarted) playBgm(); });
+    ['pointerdown', 'touchstart', 'click'].forEach((evt) => {
+      window.addEventListener(evt, function firstTapPlay(e) {
+        if (e.target && e.target.closest && e.target.closest('#bgmToggle')) return;
+        if (!bgmStarted) playBgm();
+      }, { once: true, passive: true });
+    });
   </script>
 <div class="container">
     <!-- Hero -->
