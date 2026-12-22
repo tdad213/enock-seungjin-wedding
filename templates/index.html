@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>에녹💓승진 결혼합니다.</title>
   <meta name="description" content="2027년 4월 10일 토요일 오후 12시 30분 · 선학컨벤션 1층 블리스홀" />
   <meta name="theme-color" content="#FFFEF8" />
@@ -69,6 +69,7 @@
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
     html, body {
       margin: 0;
       padding: 0;
@@ -329,7 +330,7 @@
       overflow: hidden;
       border-radius: 6px;
       background: var(--surface-soft);
-      cursor: pointer;
+      cursor: default;
     }
     .gal-item.hidden { display: none; }
     .gal-item img {
@@ -338,6 +339,10 @@
       object-fit: cover;
       object-position: center 25%;
       display: block;
+      pointer-events: none;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
     .more-btn {
       width: 100%;
@@ -1247,7 +1252,7 @@ why not make it forever</div>
     const lb = document.getElementById("lightbox");
     const lbImg = document.getElementById("lbImg");
     const lbCounter = document.getElementById("lbCounter");
-    function openLb(idx) { cur = idx; updateLb(); lb.classList.add("open"); }
+    function openLb(idx) { return; }
     function closeLb() { lb.classList.remove("open"); }
     function moveLb(dir) { cur = (cur + dir + PHOTOS.length) % PHOTOS.length; updateLb(); }
     function updateLb() { lbImg.src = PHOTOS[cur]; lbCounter.textContent = `${cur + 1} / ${PHOTOS.length}`; }
@@ -1257,6 +1262,9 @@ why not make it forever</div>
       const dx = e.changedTouches[0].screenX - sx;
       if (Math.abs(dx) > 45) moveLb(dx < 0 ? 1 : -1);
     }, {passive: true});
+    // Block long-press context menu / drag-save on photos
+    document.addEventListener("contextmenu", e => { if (e.target && e.target.tagName === "IMG") e.preventDefault(); });
+    document.addEventListener("dragstart", e => { if (e.target && e.target.tagName === "IMG") e.preventDefault(); });
   </script>
 
   <!-- Subtle Sparkle & Sheer Drifting Petals on Hero -->
