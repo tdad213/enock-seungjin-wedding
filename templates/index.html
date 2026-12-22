@@ -30,6 +30,7 @@
   <!-- 웹폰트 (앱 안에서 쓰던 서체 그대로) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" />
   <style>
     @font-face {
       font-family: "YoonChildfundkoreaDaeHan";
@@ -126,7 +127,7 @@
       left: 5%;
       top: 6.5%;
       width: 90%;
-      font-family: "YoonChildfundkoreaDaeHan", "Pretendard", sans-serif;
+      font-family: "Gaegu", cursive, sans-serif;
       font-size: clamp(38px, 11vw, 50px);
       line-height: 0.92;
       font-weight: 700;
@@ -168,7 +169,7 @@
       left: 7%;
       bottom: 8.5%;
       width: 44%;
-      font-family: "YoonChildfundkoreaDaeHan", "Pretendard", sans-serif;
+      font-family: "Gaegu", cursive, sans-serif;
       font-size: 7.5px;
       line-height: 1.28;
       color: #FAF7EC;
@@ -181,7 +182,7 @@
       right: 5%;
       top: 5.5%;
       text-align: right;
-      font-family: "YoonChildfundkoreaDaeHan", "Pretendard", sans-serif;
+      font-family: "Gaegu", cursive, sans-serif;
       font-size: 15px;
       line-height: 1.3;
       color: #FAF7EC;
@@ -191,7 +192,7 @@
       position: absolute;
       right: 6%;
       bottom: 3.2%;
-      font-family: "YoonChildfundkoreaDaeHan", "Pretendard", sans-serif;
+      font-family: "Gaegu", cursive, sans-serif;
       font-size: clamp(19px, 5.4vw, 24px);
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -810,22 +811,67 @@ why not make it forever</div>
       </div>
     </section>
 
-    <!-- 6. Accounts (Always Open!) -->
+    <!-- 6. Accounts (Always Open + One-Tap Copy) -->
     <section>
       <h2 class="sec-title">마음 전하실 곳</h2>
-      <p class="sec-sub">계좌번호를 길게 누르면 복사할 수 있어요</p>
+      <p class="sec-sub">복사 버튼을 누르면 계좌번호가 바로 복사돼요</p>
       <div class="acc-card">
         <div class="acc-head">🌿 신랑측 계좌번호</div>
-        <div class="acc-row"><strong>신랑 강에녹</strong> · 농협은행 301-0359-6679-11</div>
-        <div class="acc-row"><strong>어머님 정희라</strong> · 농협은행 356-1676-4416-93</div>
+        <div class="acc-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span><strong>신랑 강에녹</strong> · 농협은행 301-0359-6679-11</span>
+          <button type="button" onclick="copyAcc('301-0359-6679-11', '신랑 강에녹')" style="flex-shrink:0;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-family:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;cursor:pointer">복사</button>
+        </div>
+        <div class="acc-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span><strong>어머님 정희라</strong> · 농협은행 356-1676-4416-93</span>
+          <button type="button" onclick="copyAcc('356-1676-4416-93', '어머님 정희라')" style="flex-shrink:0;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-family:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;cursor:pointer">복사</button>
+        </div>
       </div>
       <div class="acc-card">
         <div class="acc-head">🌼 신부측 계좌번호</div>
-        <div class="acc-row"><strong>신부 유승진</strong> · 국민은행 892502-00-049554</div>
-        <div class="acc-row"><strong>아버님 유병환</strong> · 농협은행 801819-56-014125</div>
-        <div class="acc-row"><strong>어머님 박경숙</strong> · 농협은행 130-02-041238</div>
+        <div class="acc-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span><strong>신부 유승진</strong> · 국민은행 892502-00-049554</span>
+          <button type="button" onclick="copyAcc('892502-00-049554', '신부 유승진')" style="flex-shrink:0;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-family:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;cursor:pointer">복사</button>
+        </div>
+        <div class="acc-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span><strong>아버님 유병환</strong> · 농협은행 801819-56-014125</span>
+          <button type="button" onclick="copyAcc('801819-56-014125', '아버님 유병환')" style="flex-shrink:0;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-family:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;cursor:pointer">복사</button>
+        </div>
+        <div class="acc-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <span><strong>어머님 박경숙</strong> · 농협은행 130-02-041238</span>
+          <button type="button" onclick="copyAcc('130-02-041238', '어머님 박경숙')" style="flex-shrink:0;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-family:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;cursor:pointer">복사</button>
+        </div>
       </div>
     </section>
+    <div id="copyToast" style="position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:rgba(38,42,33,0.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;z-index:200;opacity:0;pointer-events:none;transition:opacity 0.2s ease;white-space:nowrap"></div>
+    <script>
+      function copyAcc(num, label) {
+        const done = () => {
+          const t = document.getElementById('copyToast');
+          if (!t) return;
+          t.textContent = label + ' 계좌번호가 복사됐어요!';
+          t.style.opacity = '1';
+          clearTimeout(window.__copyTimer);
+          window.__copyTimer = setTimeout(() => { t.style.opacity = '0'; }, 2000);
+        };
+        const fallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = num;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+          done();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(num).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+    </script>
   </div>
 
   <!-- Bottom Bar -->
