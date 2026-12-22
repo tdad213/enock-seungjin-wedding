@@ -593,9 +593,181 @@
     .lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
     .lb-nav { display: flex; justify-content: center; gap: 24px; padding: 14px 18px 20px; }
     .lb-nav button { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 8px 20px; border-radius: 999px; font-size: 14px; cursor: pointer; }
+
+    /* Opening Curtain Reveal + Floating BGM Button */
+    .open-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      transition: opacity 0.6s ease 0.45s, visibility 0.6s ease 0.45s;
+    }
+    .open-curtain.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: linear-gradient(180deg, #FFFEF5 0%, #F5FAE9 55%, #EAF5DE 100%);
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+      box-shadow: 0 0 36px rgba(90, 110, 70, 0.14);
+    }
+    .curtain-left { left: 0; border-right: 1px solid rgba(104, 163, 87, 0.22); }
+    .curtain-right { right: 0; border-left: 1px solid rgba(104, 163, 87, 0.22); }
+    .open-curtain.opened .curtain-left { transform: translateX(-102%); }
+    .open-curtain.opened .curtain-right { transform: translateX(102%); }
+    .open-seal-card {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 28px 26px 24px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #DCEAD0;
+      box-shadow: 0 14px 40px rgba(72, 96, 56, 0.14);
+      max-width: 280px;
+      width: 82%;
+      transition: transform 0.45s ease, opacity 0.35s ease;
+    }
+    .open-curtain.opened .open-seal-card {
+      transform: scale(0.92);
+      opacity: 0;
+    }
+    .open-flowers {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .open-flowers img { width: 26px; height: 26px; display: block; animation: partyWiggle 3s ease-in-out infinite; }
+    .open-flowers img:nth-child(2) { width: 22px; height: 22px; animation-delay: 0.5s; }
+    .open-date { font-size: 13px; letter-spacing: 0.1em; color: #6E7664; margin-bottom: 4px; }
+    .open-names { font-size: 22px; color: #262A21; margin-bottom: 6px; }
+    .open-desc { font-size: 13px; color: #6E7664; margin-bottom: 18px; line-height: 1.45; }
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 999px;
+      background: #68A357;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(104, 163, 87, 0.35);
+      animation: openPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes openPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .bgm-toggle {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      right: 14px;
+      z-index: 120;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: rgba(255, 254, 248, 0.88);
+      color: #4E7E41;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      backdrop-filter: blur(6px);
+    }
+    .bgm-toggle.playing .bgm-note {
+      display: inline-block;
+      animation: partyWiggle 2.2s ease-in-out infinite;
+    }
   </style>
 </head>
 <body>
+
+  <!-- Opening Curtain Reveal -->
+  <div class="open-curtain" id="openCurtain" onclick="openInvitation()">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="open-seal-card" onclick="event.stopPropagation(); openInvitation();">
+      <div class="open-flowers">
+        <img src="photos/hero_flower_yellow.svg" alt="" />
+        <img src="photos/hero_flower_green.svg" alt="" />
+      </div>
+      <div class="open-date">2027. 04. 10 · SAT 12:30</div>
+      <div class="open-names">강에녹 ♥ 유승진</div>
+      <div class="open-desc">결혼식에 초대합니다<br />음악과 함께 열어 보세요</div>
+      <button type="button" class="open-btn" onclick="openInvitation()">청첩장 열어 보기</button>
+    </div>
+  </div>
+
+  <!-- Background Music & Floating Toggle -->
+  <audio id="weddingBgm" src="{{ url_for('static', filename='audio/bgm.mp3') }}" loop preload="auto"></audio>
+  <button type="button" class="bgm-toggle" id="bgmToggle" aria-label="배경음악 켜기/끄기" onclick="toggleBgm()">
+    <span class="bgm-note" id="bgmIcon">♪</span>
+  </button>
+  <script>
+    let bgmPlaying = false;
+    function openInvitation() {
+      const curtain = document.getElementById('openCurtain');
+      if (curtain && !curtain.classList.contains('opened')) {
+        curtain.classList.add('opened');
+        document.body.style.overflow = '';
+      }
+      playBgm();
+    }
+    function playBgm() {
+      const audio = document.getElementById('weddingBgm');
+      const btn = document.getElementById('bgmToggle');
+      const icon = document.getElementById('bgmIcon');
+      if (!audio) return;
+      audio.volume = 0.55;
+      const p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          bgmPlaying = true;
+          btn.classList.add('playing');
+          icon.textContent = '♪';
+        }).catch(() => {
+          bgmPlaying = false;
+          btn.classList.remove('playing');
+          icon.textContent = '🔇';
+        });
+      } else {
+        bgmPlaying = true;
+        btn.classList.add('playing');
+      }
+    }
+    function toggleBgm() {
+      const audio = document.getElementById('weddingBgm');
+      const btn = document.getElementById('bgmToggle');
+      const icon = document.getElementById('bgmIcon');
+      if (!audio) return;
+      if (audio.paused) {
+        playBgm();
+      } else {
+        audio.pause();
+        bgmPlaying = false;
+        btn.classList.remove('playing');
+        icon.textContent = '🔇';
+      }
+    }
+  </script>
+
   <div class="container">
     <!-- Hero -->
     <header class="hero">
