@@ -145,6 +145,12 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/ballpark")
+@app.route("/ballpark/")
+def ballpark():
+    return render_template("ballpark.html")
+
+
 @app.route("/healthz")
 def healthz():
     try:
