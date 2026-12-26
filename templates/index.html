@@ -330,7 +330,7 @@
       overflow: hidden;
       border-radius: 6px;
       background: var(--surface-soft);
-      cursor: default;
+      cursor: pointer;
     }
     .gal-item.hidden { display: none; }
     .gal-item img {
@@ -1279,7 +1279,7 @@ why not make it forever</div>
     const lb = document.getElementById("lightbox");
     const lbImg = document.getElementById("lbImg");
     const lbCounter = document.getElementById("lbCounter");
-    function openLb(idx) { return; }
+    function openLb(idx) { cur = idx; updateLb(); lb.classList.add("open"); }
     function closeLb() { lb.classList.remove("open"); }
     function moveLb(dir) { cur = (cur + dir + PHOTOS.length) % PHOTOS.length; updateLb(); }
     function updateLb() { lbImg.src = PHOTOS[cur]; lbCounter.textContent = `${cur + 1} / ${PHOTOS.length}`; }
