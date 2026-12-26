@@ -1396,7 +1396,8 @@
     <div class="op-hint">공을 치면 배경음악과 함께 티켓이 열려요</div>
   </div>
 
-  <audio id="bgm" src="/static/audio/ballpark_bgm.mp3" loop preload="metadata"></audio>
+  <audio id="batSfx" src="/static/audio/bat_crack.mp3?v=1" preload="auto"></audio>
+  <audio id="bgm" src="/static/audio/ballpark_bgm.mp3?v=op4" loop preload="metadata"></audio>
   <button class="bgm-toggle" id="bgmBtn" type="button" aria-label="배경음악 켜기/끄기">🔇</button>
 
   <main class="wrap">
@@ -1911,15 +1912,28 @@
       const burst = document.getElementById("opBurst");
       const overlay = document.getElementById("openingOverlay");
       if (bat) bat.classList.add("swung");
+      // Play bat crack SFX synchronously inside the tap gesture (0.20s silent lead-in hits right at ~215ms impact)
+      const batSfx = document.getElementById("batSfx");
+      if (batSfx) {
+        try {
+          batSfx.currentTime = 0;
+          batSfx.volume = 1.0;
+          batSfx.play().catch(() => {});
+        } catch (e) {}
+      }
       // Impact matches bat whip contact frame (~215ms)
       setTimeout(() => {
         if (flash) flash.classList.add("pop");
         if (ball) ball.classList.add("hit");
         if (burst) burst.classList.add("show");
       }, 215);
-      // Start instrumental BGM on this real tap gesture
+      // Unlock and start instrumental BGM on this real tap gesture, lifting volume right after the crack
       try {
-        bgm.play().then(() => { bgmBtn.textContent = "♪"; }).catch(() => {});
+        bgm.volume = 0.18;
+        bgm.play().then(() => {
+          bgmBtn.textContent = "♪";
+          setTimeout(() => { try { bgm.volume = 1.0; } catch (e) {} }, 420);
+        }).catch(() => {});
       } catch (e) {}
       setTimeout(() => {
         if (overlay) overlay.classList.add("closing");
