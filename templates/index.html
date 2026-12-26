@@ -1249,7 +1249,11 @@ why not make it forever</div>
     }, 45000);
 
     // Gallery (exact 33-photo order matching original Moiitee invitation)
-    const PHOTOS = Array.from({ length: 33 }, (_, i) => `photos/m${String(i + 1).padStart(2, "0")}.jpg`);
+    const PHOTOS = Array.from({ length: 33 }, (_, i) => {
+      const n = i + 1;
+      const base = `photos/m${String(n).padStart(2, "0")}.jpg`;
+      return (n === 19 || n === 22 || n === 23) ? `${base}?v=nc1` : base;
+    });
     (function() {
       const grid = document.getElementById("galGrid");
       PHOTOS.forEach((src, i) => {
